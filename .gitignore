@@ -1,0 +1,39 @@
+# ========================================
+# ODOO BAKERY SYSTEM - GIT IGNORE
+# ========================================
+# SIMPLE & EFFECTIVE - NO COMMENTS TO CONFUSE GIT
+
+# ENVIRONMENT FILES
+.env
+.env.local
+.env.*
+!.env.example
+
+# DATABASE & DOCKER
+data/
+
+# PYTHON CACHE
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# BACKUP FILES
+backups/*.sql
+backups/*.tar.gz
+backups/*.gz
+backups/*.zip
+
+# LOG FILES
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS SPECIFIC
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Main Menu -->
+        <menuitem id="menu_bakery_root" 
+                  name="Bakery" 
+                  sequence="10"/>
+        
+        <!-- Products Menu -->
+        <menuitem id="menu_bakery_products" 
+                  name="Products" 
+                  parent="menu_bakery_root" 
+                  sequence="10"/>
+        <menuitem id="menu_bakery_product_list" 
+                  name="Products" 
+                  parent="menu_bakery_products" 
+                  action="action_bakery_product"
+                  sequence="10"/>
+        
+        <!-- Inventory Menu -->
+        <menuitem id="menu_bakery_inventory" 
+                  name="Inventory" 
+                  parent="menu_bakery_root" 
+                  sequence="20"/>
+        <menuitem id="menu_bakery_inventory_list" 
+                  name="Inventory" 
+                  parent="menu_bakery_inventory" 
+                  action="action_bakery_inventory"
+                  sequence="10"/>
+        
+        <!-- Orders Menu -->
+        <menuitem id="menu_bakery_orders" 
+                  name="Orders" 
+                  parent="menu_bakery_root" 
+                  sequence="30"/>
+        <menuitem id="menu_bakery_order_list" 
+                  name="Orders" 
+                  parent="menu_bakery_orders" 
+                  action="action_bakery_order"
+                  sequence="10"/>
+    </data>
+</odoo>

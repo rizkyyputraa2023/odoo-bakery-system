@@ -1,0 +1,26 @@
+version: '3.8'  # BISA DIHAPUS KALAU MAU
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}  # ← DARI .env
+    volumes:
+      - ./data/postgresql:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  odoo:
+    image: odoo:17
+    depends_on:
+      - postgres
+    environment:
+      - ODOO_ADMIN_PASSWORD=${ODOO_MASTER_PASSWORD}
+      - ODOO_DB_PASSWORD=${POSTGRES_PASSWORD}
+    ports:
+      - "8069:8069"
+    volumes:
+      - ./modules:/mnt/extra-addons
+      - ./data/filestore:/var/lib/odoo/filestore
+      - ./setup/odoo.conf:/etc/odoo/odoo.conf
+    restart: unless-stopped

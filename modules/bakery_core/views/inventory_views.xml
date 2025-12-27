@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_bakery_inventory" model="ir.actions.act_window">
+            <field name="name">Bakery Inventory</field>
+            <field name="res_model">bakery.inventory</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="view_bakery_inventory_tree" model="ir.ui.view">
+            <field name="name">bakery.inventory.tree</field>
+            <field name="model">bakery.inventory</field>
+            <field name="arch" type="xml">
+                <tree string="Inventory">
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="quantity"/>
+                    <field name="date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_bakery_inventory_form" model="ir.ui.view">
+            <field name="name">bakery.inventory.form</field>
+            <field name="model">bakery.inventory</field>
+            <field name="arch" type="xml">
+                <form string="Inventory">
+                    <sheet>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="date"/>
+                            <field name="notes"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

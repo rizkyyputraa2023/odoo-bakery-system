@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ACTION MUST BE DEFINED BEFORE MENU -->
+        <record id="action_bakery_product" model="ir.actions.act_window">
+            <field name="name">Bakery Products</field>
+            <field name="res_model">bakery.product</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <!-- Tree View -->
+        <record id="view_bakery_product_tree" model="ir.ui.view">
+            <field name="name">bakery.product.tree</field>
+            <field name="model">bakery.product</field>
+            <field name="arch" type="xml">
+                <tree string="Products">
+                    <field name="product_code"/>
+                    <field name="name"/>
+                    <field name="product_type"/>
+                    <field name="price"/>
+                    <field name="active"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_bakery_product_form" model="ir.ui.view">
+            <field name="name">bakery.product.form</field>
+            <field name="model">bakery.product</field>
+            <field name="arch" type="xml">
+                <form string="Product">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="product_code"/>
+                                <field name="name"/>
+                                <field name="product_type"/>
+                                <field name="price"/>
+                                <field name="cost_price"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

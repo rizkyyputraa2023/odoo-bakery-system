@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="action_bakery_order" model="ir.actions.act_window">
+            <field name="name">Bakery Orders</field>
+            <field name="res_model">bakery.order</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="view_bakery_order_tree" model="ir.ui.view">
+            <field name="name">bakery.order.tree</field>
+            <field name="model">bakery.order</field>
+            <field name="arch" type="xml">
+                <tree string="Orders">
+                    <field name="name"/>
+                    <field name="customer_name"/>
+                    <field name="date"/>
+                    <field name="total_amount"/>
+                    <field name="status"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_bakery_order_form" model="ir.ui.view">
+            <field name="name">bakery.order.form</field>
+            <field name="model">bakery.order</field>
+            <field name="arch" type="xml">
+                <form string="Order">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="customer_name"/>
+                            <field name="date"/>
+                            <field name="total_amount"/>
+                            <field name="status"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>
